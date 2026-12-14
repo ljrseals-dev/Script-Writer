@@ -1,0 +1,19 @@
+{
+  "session": "bwh-ci-session-0001",
+  "approved": {
+    "row_id": "S1-H1",
+    "approved_at_utc": "2026-12-14T00:00:00Z",
+    "effect": "pivot",
+    "score": 0.5,
+    "config": {
+      "fixture": "only"
+    },
+    "codes": {
+      "fixture": 1
+    },
+    "profile": "master",
+    "rubric_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "selection": null
+  },
+  "artifacts": {}
+}
