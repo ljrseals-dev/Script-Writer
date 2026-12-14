@@ -1,0 +1,25 @@
+{
+  "id": "ci_protagonist_fixture",
+  "name": "CI Protagonist Fixture",
+  "function": "Protagonist",
+  "want": "Protect the village.",
+  "need": "Accept help.",
+  "wound": "A past failure.",
+  "lie": "Strength means standing alone.",
+  "verb": "Protects",
+  "cost": "Must trust another person.",
+  "arc": {
+    "start_state": "Isolated",
+    "turning_state": "Accepts help",
+    "end_state": "Leads with trust"
+  },
+  "mechanical_expression": "Can coordinate an ally action.",
+  "visual_signature": [
+    "dark mantle",
+    "silver sword",
+    "sunburst clasp"
+  ],
+  "audio_signature": "A restrained two-note motif.",
+  "canon_locks": [],
+  "contradiction_log": []
+}
