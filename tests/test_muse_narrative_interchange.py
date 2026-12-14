@@ -36,10 +36,18 @@ def _fake_git(monkeypatch):
     import subprocess
 
     class Result:
-        stdout = "a" * 40 + "\n"
+        def __init__(self, stdout):
+            self.stdout = stdout
 
-    monkeypatch.setattr(subprocess, "run", lambda *args, **kwargs: Result())
+    def fake_run(args, **kwargs):
+        if args[1:3] == ["rev-parse", "HEAD"]:
+            return Result("a" * 40 + "\\n")
+        if args[1] == "show":
+            relative_path = args[2].split(":", 1)[1]
+            return Result((Path(kwargs["cwd"]) / relative_path).read_bytes())
+        raise AssertionError(f"unexpected git command: {args}")
 
+    monkeypatch.setattr(subprocess, "run", fake_run)
 
 def test_build_envelope_requires_explicit_human_confirmation(tmp_path, monkeypatch):
     root, payload, session = _inputs(tmp_path)
