@@ -53,6 +53,22 @@ def _git_commit(repo_root: Path) -> str:
     return commit
 
 
+def _verify_committed_blob(repo_root: Path, commit: str, relative_path: str, digest: str) -> None:
+    try:
+        result = subprocess.run(
+            ["git", "show", f"{commit}:{relative_path}"],
+            cwd=repo_root,
+            check=True,
+            capture_output=True,
+            timeout=5,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ExportError("payload must exist in the recorded Git commit; commit it before export") from exc
+    committed_digest = hashlib.sha256(result.stdout).hexdigest()
+    if committed_digest != digest:
+        raise ExportError("payload bytes differ from the recorded Git commit; commit changes before export")
+
+
 def build_envelope(
     *,
     payload_path: Path,
@@ -100,10 +116,12 @@ def build_envelope(
         raise ExportError("payload must be a JSON object")
 
     digest = hashlib.sha256(payload_bytes).hexdigest()
+    commit = _git_commit(root)
+    _verify_committed_blob(root, commit, relative_source, digest)
     source_id = payload.get("id")
     source_record: dict[str, str] = {
         "repository": REPOSITORY,
-        "commit": _git_commit(root),
+        "commit": commit,
         "path": relative_source,
         "sha256": digest,
     }
